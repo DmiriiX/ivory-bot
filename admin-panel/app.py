@@ -415,7 +415,7 @@ async def instagram_editorial(x_telegram_init_data: str = Header(default="")):
                         if record.get("status")=="sent" and key not in used_story_ids
                         and len((prepared.get(key) or {}).get("stories") or [])==3),
                        key=lambda pair:pair[1].get("created_at", ""),reverse=True)
-    slot_day=story_slot.get("next_at", "")[:10]
+    slot_day=(story_slot.get("next_at") or "")[:10]
     in_progress=next((v.get("artwork_id") for v in story_records.values()
                       if v.get("campaign_date")==slot_day and v.get("artwork_id")),None)
     story_id=in_progress or (ready_story[0][0] if ready_story else None)
