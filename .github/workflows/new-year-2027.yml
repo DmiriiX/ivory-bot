@@ -3,6 +3,9 @@ on:
   schedule:
     # First attempt at 15:00 Moscow; repeat to recover delayed or failed starts.
     - cron: '*/5 12-13 31 12 *'
+  push:
+    paths:
+      - '.github/new-year-trigger.txt'
   workflow_dispatch:
 concurrency:
   group: ivory-art-new-year-2027
