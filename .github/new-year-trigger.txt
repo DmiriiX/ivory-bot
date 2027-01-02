@@ -1,1 +1,0 @@
-Run holiday greeting after missed GitHub schedule. 2026-12-31 15:20 Europe/Moscow.
